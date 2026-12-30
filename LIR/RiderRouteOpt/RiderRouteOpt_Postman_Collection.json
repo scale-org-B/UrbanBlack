@@ -1,0 +1,86 @@
+{
+  "info": {
+    "name": "RiderRouteOpt API Collection",
+    "description": "Postman collection for RiderRouteOpt Engine API endpoints",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8000/health",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8000",
+          "path": [
+            "health"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Route Preview",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"user_id\": \"USER_123\",\n    \"pickup\": {\n        \"lat\": 12.9716,\n        \"lng\": 77.5946\n    },\n    \"drop\": {\n        \"lat\": 12.9352,\n        \"lng\": 77.6245\n    },\n    \"vehicle_type\": \"SEDAN\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8000/route/preview",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8000",
+          "path": [
+            "route",
+            "preview"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Live Route",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"ride_id\": \"RIDE_456\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8000/route/live",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8000",
+          "path": [
+            "route",
+            "live"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
